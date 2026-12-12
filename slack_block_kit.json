@@ -1,0 +1,41 @@
+{
+	"type": "home",
+	"blocks": [
+		{
+			"type": "header",
+			"text": {
+				"type": "plain_text",
+				"text": "Shortcut Follow-Ups"
+			}
+		},
+		{
+			"type": "context",
+			"elements": [
+				{
+					"type": "mrkdwn",
+					"text": "Tickets where you were @mentioned and a response is needed. Click a ticket to open it in Shortcut. Click Done when you've replied."
+				}
+			]
+		},
+		{
+			"type": "divider"
+		},
+		{
+			"type": "section",
+			"block_id": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b",
+			"text": {
+				"type": "mrkdwn",
+				"text": "*<https://app.shortcut.com/baeapp/story/59/apple-google-sign-up-login#activity-69|Apple & Google Sign up / Login>*\n\"need update\" from Steve"
+			},
+			"accessory": {
+				"type": "button",
+				"text": {
+					"type": "plain_text",
+					"text": "Done"
+				},
+				"action_id": "mark_done",
+				"value": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
+			}
+		}
+	]
+}
