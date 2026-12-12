@@ -1,0 +1,39 @@
+{
+  "id": "6b1aedf2-35d6-4e5d-83c5-6f78901c5a6d",
+  "changed_at": "2026-12-10T18:22:42.453Z",
+  "version": "v1",
+  "primary_id": 69,
+  "actor_name": "Steve",
+  "member_id": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b",
+  "actions": [
+    {
+      "author_id": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b",
+      "app_url": "https://app.shortcut.com/baeapp/story/59/apple-google-sign-up-login#activity-69",
+      "id": 69,
+      "entity_type": "story-comment",
+      "action": "create",
+      "text": "[@steve6931](shortcutapp://members/6aa1fabe-d7e2-4af0-a096-34db8c13ce9b) need update",
+      "mention_ids": [
+        "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
+      ]
+    },
+    {
+      "id": 59,
+      "entity_type": "story",
+      "action": "update",
+      "name": "Apple & Google Sign up / Login",
+      "story_type": "feature",
+      "app_url": "https://app.shortcut.com/baeapp/story/59",
+      "changes": {
+        "comment_ids": {
+          "adds": [
+            69
+          ]
+        }
+      }
+    }
+  ],
+  "owner_ids": [
+    "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
+  ]
+}
