@@ -22,6 +22,5 @@ def extract_data(data):
 
 
 
-loaded_data = load_json_file('request.json')
-extracted_data = extract_data(loaded_data)
+
 
