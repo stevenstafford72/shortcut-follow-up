@@ -2,38 +2,38 @@
     "actions": [
         {
             "action": "create",
-            "app_url": "https://app.shortcut.com/baeapp/story/53/camera-section#activity-75",
-            "author_id": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b",
+            "app_url": "https://app.shortcut.com/baeapp/story/32/setup-supabase-connect-test#activity-177",
+            "author_id": "6b1b889d-cce9-4115-81d3-8b47358b92a8",
             "entity_type": "story-comment",
-            "id": 75,
+            "id": 177,
             "mention_ids": [
-                "6b1b889d-cce9-4115-81d3-8b47358b92a8"
+                "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
             ],
-            "text": "[@smileslime](shortcutapp://members/6b1b889d-cce9-4115-81d3-8b47358b92a8) "
+            "text": "[@steve6931](shortcutapp://members/6aa1fabe-d7e2-4af0-a096-34db8c13ce9b) Yessr"
         },
         {
             "action": "update",
-            "app_url": "https://app.shortcut.com/baeapp/story/53",
+            "app_url": "https://app.shortcut.com/baeapp/story/32",
             "changes": {
                 "comment_ids": {
                     "adds": [
-                        75
+                        177
                     ]
                 }
             },
             "entity_type": "story",
-            "id": 53,
-            "name": "Camera Section",
+            "id": 32,
+            "name": "Setup Supabase, Connect, & Test",
             "story_type": "feature"
         }
     ],
-    "actor_name": "Steve",
-    "changed_at": "2026-12-12T05:43:57.654Z",
-    "id": "6b1cdf1d-be0d-467c-9b3e-8418f3a61b9f",
-    "member_id": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b",
+    "actor_name": "smileslime",
+    "changed_at": "2026-12-13T02:49:00.230Z",
+    "id": "6b1e079c-fd3e-40f5-b15d-a11aff2008f7",
+    "member_id": "6b1b889d-cce9-4115-81d3-8b47358b92a8",
     "owner_ids": [
         "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
     ],
-    "primary_id": 75,
+    "primary_id": 177,
     "version": "v1"
 }

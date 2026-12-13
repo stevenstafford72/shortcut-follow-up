@@ -36,6 +36,9 @@
 				"action_id": "mark_done",
 				"value": "6aa1fabe-d7e2-4af0-a096-34db8c13ce9b"
 			}
+		},
+		{
+			"type": "divider"
 		}
 	]
 }

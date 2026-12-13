@@ -1,17 +1,18 @@
 import os
-import json
 from dotenv import load_dotenv
 from slack_bolt import App
-from script import load_json_file
-from slack_block import slack_block_loader, slack_user_matcher
 from slack_bolt.adapter.socket_mode import SocketModeHandler
+from script import load_json_file
+from slack_block import slack_block_loader
+from mention_store import remove_mention
 
 load_dotenv()
 app = App(token=os.getenv("SLACK_BOT_TOKEN"))
 client = app.client
+
 def update_home_tab(event, block):
     try:
-        client.views_publish(
+        response = client.views_publish(
             user_id=event,
             view=block
         )
@@ -22,26 +23,18 @@ def update_home_tab(event, block):
 @app.action("mark_done")
 def delete_home_item(ack, body):
     ack()
-    user_id = body["user"]["id"] 
-    button_id = body["actions"][0]["value"]
-    items = load_json_file('slack_block_kit.json')
+    user_id = body["user"]["id"]
+    # The block ID is the mention ID we set in the loader
+    mention_id = body["actions"][0]["block_id"]
 
-    items['blocks'] = [item for item in items['blocks'] if item.get('accessory', {}).get('value') != button_id]
-    with open('item.json', 'w') as file:
-      json.dump(items, file)
-    update_home_tab(user_id, items)
+    # 1. Remove it from the saved file, get what's left
+    remaining = remove_mention(user_id, mention_id)
+    # 2. Rebuild the page from what's left
+    template = load_json_file('slack_block_kit.json')
+    view = slack_block_loader(template, remaining)
 
-
-
-
-slack_block = load_json_file('slack_block_kit.json')
-shortcut_mention = load_json_file('sample_data.json')
-matched_users = load_json_file('matched_users.json')
-
-load_block = slack_block_loader(slack_block, shortcut_mention)
-slack_block, load_users = slack_user_matcher(load_block, matched_users)
-# update_home_tab(load_users, slack_block)  # Replace with actual user ID
-
+    # 3. Publish
+    update_home_tab(user_id, view)
 
 
 if __name__ == "__main__":
