@@ -19,21 +19,20 @@ def webhook():
     if not shortcut_data:
         return "", 200
 
-    slack_json = load_json_file('slack_block_kit.json')
     matched_users_json = load_json_file('matched_users.json')
 
-    # 1. Find who it's for
-    _, user = slack_user_matcher(slack_json, matched_users_json, shortcut_data)
+    # 1. Find who it's for (everyone mentioned, maybe nobody we know)
+    for user in slack_user_matcher(matched_users_json, shortcut_data):
+        # 2. Save the new mention, get their FULL list back
+        all_mentions = add_mentions(user, shortcut_data)
 
-    # 2. Save the new mention, get their FULL list back
-    all_mentions = add_mentions(user, shortcut_data)
+        # 3. Build the page from the full list (fresh template per person)
+        slack_json = load_json_file('slack_block_kit.json')
+        slack__block = slack_block_loader(slack_json, all_mentions)
+        print("Slack_block: " f"{slack__block}")
 
-    # 3. Build the page from the full list
-    slack__block = slack_block_loader(slack_json, all_mentions)
-    print("Slack_block: " f"{slack__block}")
-
-    # 4. Publish
-    update_home_tab(user, slack__block)
+        # 4. Publish
+        update_home_tab(user, slack__block)
     return "", 200
 
 app.run(port=5000, debug=True)
