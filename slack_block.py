@@ -30,11 +30,15 @@ def slack_block_loader(slack_json, extracted_data):
     
     
 
-def slack_user_matcher(slack_json, matched_users_json, extracted_data):
+def slack_user_matcher(matched_users_json, extracted_data):
+        # Slack IDs of everyone mentioned, so each of them gets the ticket.
+        # Empty when nobody mentioned is in matched_users.json.
+        slack_ids = []
         for item in extracted_data:
             for user in matched_users_json:
-                if user.get('shortcut_id') in item.get('mention_ids'):
-                    return slack_json, user['slack_id']
+                if user.get('shortcut_id') in item.get('mention_ids') and user['slack_id'] not in slack_ids:
+                    slack_ids.append(user['slack_id'])
+        return slack_ids
 
 
 
